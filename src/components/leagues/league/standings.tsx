@@ -126,7 +126,16 @@ const Standings = ({ leagueId, seasonId, title }: Props) => {
         minWidth: 200,
         renderCell: (params) => (
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            {params.row.logo && <TableFlag alt="" src={params.row.logo} />}
+            <div
+              style={{
+                width: 48,
+                display: "flex",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <TableFlag alt="" src={params.row.logo} />
+            </div>
             <LinkRoute to={`/teams/${params.row.team_id}`}>
               {params.row.full_name}
             </LinkRoute>
